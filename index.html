@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Good Morning Maryam 🌸</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(to bottom,#ffd6e7,#fff7c7);
+    font-family:Arial,sans-serif;
+    text-align:center;
+}
+
+.card{
+    background:rgba(255,255,255,0.88);
+    padding:30px;
+    border-radius:25px;
+    width:85%;
+    max-width:650px;
+    box-shadow:0 0 25px rgba(0,0,0,0.1);
+}
+
+h1{
+    color:#ff4f81;
+    animation:floatTitle 2s ease-in-out infinite;
+}
+
+@keyframes floatTitle{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-8px);}
+}
+
+button{
+    padding:12px 24px;
+    border:none;
+    border-radius:30px;
+    font-size:18px;
+    cursor:pointer;
+    background:#fff;
+}
+
+.float{
+    position:absolute;
+    animation:up 8s linear infinite;
+    pointer-events:none;
+}
+
+@keyframes up{
+    from{transform:translateY(100vh); opacity:1;}
+    to{transform:translateY(-120px); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>🌸 Good Morning Maryam 🌸</h1>
+
+<div style="font-size:70px;">🧸🐱💖</div>
+
+<p id="message">
+A little chaotic love message is waiting for you 😭✨
+</p>
+
+<button onclick="showMessage()">💖 Open Surprise 💖</button>
+
+</div>
+
+<script>
+
+const emojis = ["💖","🌸","✨","🌷","🩷","🐱","🧸"];
+
+for(let i=0;i<50;i++){
+    let item=document.createElement("div");
+    item.className="float";
+    item.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+    item.style.left=Math.random()*100+"vw";
+    item.style.fontSize=(18+Math.random()*22)+"px";
+    item.style.animationDuration=(5+Math.random()*5)+"s";
+    document.body.appendChild(item);
+}
+
+function showMessage(){
+
+document.getElementById("message").innerHTML =
+"☀️ Good Morning, Maryam 🌸💖<br><br>" +
+
+"👑 Royal Chaos Report:<br>" +
+"Your Rasmalai is officially announcing that Maryam (M-A-R-Y-A-M) has entered the chat 💀✨<br><br>" +
+
+"🐱 Status: Chatpati Baddie (B-A-D-D-I-E) Mode ON.<br>" +
+"Extremely talkative, dangerously cute, and permanently chaotic in the best way. 😂💖<br><br>" +
+
+"🧸 Warning: Excess laughter, nonstop talking, and random cuteness detected.<br>" +
+"Handle with care… or don’t, because it’s already too late 😭🌸<br><br>" +
+
+"💖 She is not just cute… she is a whole vibe, a whole story, a whole chaos energy package. ✨<br><br>" +
+
+"🐱 Teddy + Cat approval: 100% certified adorable troublemaker. 🧸🐱<br><br>" +
+
+"💌 From your Rasmalai";
+
+let voice = new SpeechSynthesisUtterance(
+"Good Morning Maryam. Chatpati Baddie mode on. You are cute, chaotic and full of life. From your Rasmalai."
+);
+
+voice.rate = 0.9;
+voice.pitch = 1.2;
+speechSynthesis.speak(voice);
+
+}
+</script>
+
+</body>
+</html>
